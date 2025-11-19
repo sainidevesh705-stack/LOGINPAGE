@@ -1,0 +1,212 @@
+<html>
+<head>
+    <title>Attractive Form + Day/Night Theme + Background</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.7s, color 0.7s;
+        }
+
+        /* ----------- DAY THEME ----------- */
+        body.day {
+            background: linear-gradient(120deg, #a8e6ff, #ffffff);
+            color: #222;
+        }
+
+        /* ----------- NIGHT THEME ----------- */
+        body.night {
+            background: linear-gradient(120deg, #010817, #091f3a);
+            color: #eee;
+        }
+
+        /* ----------- FLOATING BACKGROUND CIRCLES ----------- */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            animation: float 8s infinite ease-in-out;
+            filter: blur(3px);
+        }
+
+        .c1 { width: 200px; height: 200px; top: 10%; left: 10%; animation-delay: 0s; }
+        .c2 { width: 150px; height: 150px; bottom: 15%; right: 15%; animation-delay: 2s; }
+        .c3 { width: 100px; height: 100px; top: 60%; left: 40%; animation-delay: 1s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-40px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* ----------- FORM BOX ----------- */
+        .form-box {
+            width: 350px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+            z-index: 2;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        body.day input {
+            background: rgba(0, 0, 0, 0.07);
+            color: #222;
+        }
+
+        body.night input {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #0056c7;
+            transform: scale(1.03);
+        }
+
+        #error {
+            text-align: center;
+            font-size: 14px;
+            color: #ff3b3b;
+            margin-bottom: 10px;
+        }
+
+        /* ----------- THEME BUTTON ----------- */
+        #themeBtn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            padding: 10px 15px;
+            background: #ffb703;
+            color: #000;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            z-index: 3;
+        }
+
+        body.night #themeBtn {
+            background: #00bbf9;
+            color: #000;
+        }
+    </style>
+</head>
+
+<body class="day">
+
+    <!-- Floating Background Circles -->
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+
+    <button id="themeBtn" onclick="toggleTheme()">Night Mode 🌙</button>
+
+    <div class="form-box">
+        <h2>Register</h2>
+
+        <form onsubmit="return validateForm()">
+            <input type="text" id="name" placeholder="Enter your name">
+            <input type="text" id="email" placeholder="Enter your email">
+            <input type="password" id="password" placeholder="Create password">
+
+            <p id="error"></p>
+
+            <button type="submit" class="submit-btn">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        // ----------- THEME TOGGLE -----------
+        function toggleTheme() {
+            let body = document.body;
+            let btn = document.getElementById("themeBtn");
+
+            if (body.classList.contains("day")) {
+                body.classList.replace("day", "night");
+                btn.innerText = "Day Mode ☀️";
+            } else {
+                body.classList.replace("night", "day");
+                btn.innerText = "Night Mode 🌙";
+            }
+        }
+
+        // ----------- FORM VALIDATION -----------
+        function validateForm() {
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value.trim();
+            let error = document.getElementById("error");
+
+            if (name === "") {
+                error.innerText = "Name cannot be empty!";
+                return false;
+            }
+
+            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                error.innerText = "Invalid email!";
+                return false;
+            }
+
+            if (password.length < 6) {
+                error.innerText = "Password must be at least 6 characters!";
+                return false;
+            }
+
+            error.innerText = "";
+            alert("Form Submitted Successfully! 🎉");
+            return true;
+        }
+    </script>
+
+</body>
+</html>
